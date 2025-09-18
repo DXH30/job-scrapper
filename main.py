@@ -7,12 +7,13 @@ import re
 import sys
 
 url = "https://www.linkedin.com/jobs/search"
-posisi = "head it"
+posisi = "devops"
 filecv = "cv.txt"
 with open(filecv, "r", encoding="utf-8") as f:
     isi_file = f.read()
 content_cv = isi_file
 
+#+TODO: Collect list of geoId
 param = {
         "trk": "guest_homepage-basic_guest_nav_menu_job",
         "keywords": posisi,
@@ -49,11 +50,14 @@ if response.status_code == 200:
     links = soup.find_all(class_="base-card__full-link")
     for link in links:
         link_deskripsi = link.get('href')
+        print(link_deskripsi)
 #        print(link_deskripsi)
         response_detail = requests.get(link_deskripsi)
+        print(link_deskripsi)
         content_detail = response_detail.text
         soup2 = BeautifulSoup(content_detail, "html.parser")
         deskripsi = soup2.find_all(class_="description__text")
+        print(deskripsi)
         if(len(deskripsi) > 0):
             deskripsi_pekerjaan = deskripsi[0].get_text(strip=True)
             link_deskripsi = urlunparse(urlparse(link_deskripsi)._replace(query=""))
